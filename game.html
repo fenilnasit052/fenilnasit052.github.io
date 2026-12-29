@@ -53,7 +53,7 @@
 (() => {
   const overlay=document.getElementById('launch'), message=document.getElementById('load-message'), progress=document.getElementById('load-progress'), percent=document.getElementById('load-percent');
   const art=['hero-avatar.webp','hero-back.webp','hero-front.webp','hero-left.webp','hero-right.webp','asset-skyline.webp','asset-facade.webp','asset-asphalt.webp','asset-sentinel.webp','asset-road-atlas.webp'];
-  const scripts=['road3d.js?v=7','powerpose.js?v=6','hero3d.js?v=6','world.js?v=7'];
+  const scripts=['road3d.js?v=7','powerpose.js?v=6','hero3d.js?v=6','world.js?v=8'];
   const total=art.length+scripts.length;let done=0,failed=0;
   function tick(){done++;const n=Math.round(100*done/total);progress.value=n;percent.textContent=n+'%';}
   function loadImage(url){return new Promise(resolve=>{const img=new Image();let settled=false;function finish(ok){if(settled)return;settled=true;clearTimeout(timer);if(!ok)failed++;tick();resolve()}const timer=setTimeout(()=>finish(false),9000);img.onload=()=>finish(true);img.onerror=()=>finish(false);img.src=url;if(img.complete)finish(img.naturalWidth>0);});}
