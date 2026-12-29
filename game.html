@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#071018"><title>Fenil — Beyond Limits | Helion Protocol</title>
+<meta name="description" content="Explore Fenil Nasit's interactive superhero portfolio. Discover QA testing, SQL, technical support and software projects across three playable worlds.">
+<link rel="canonical" href="https://fenilnasit052.github.io/game.html">
+<meta property="og:url" content="https://fenilnasit052.github.io/game.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Fenil Nasit | Beyond Limits — Interactive Tech Portfolio">
+<meta property="og:description" content="Play as F-HELION and explore my technical skills, experience and projects across three dimensions.">
+<meta property="og:image" content="https://fenilnasit052.github.io/asset-skyline.webp">
+<meta property="og:image:alt" content="The original Beyond Limits futuristic city game world">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Fenil Nasit | Beyond Limits">
+<meta name="twitter:description" content="Interactive game portfolio — QA testing, SQL, technical support and projects.">
+<meta name="twitter:image" content="https://fenilnasit052.github.io/asset-skyline.webp">
+<link rel="icon" href="hero-avatar.webp" type="image/webp">
+<link rel="preload" href="hero-back.webp" as="image">
+<link rel="preload" href="asset-skyline.webp" as="image">
+<link rel="stylesheet" href="style.css?v=7">
+<style>
+.exitPortfolio{display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid #788c9e88;border-radius:6px;background:#101d2ce8;color:#e9f7f5;text-decoration:none;padding:9px 12px;font-size:14px;font-weight:700;white-space:nowrap}.exitPortfolio:hover{border-color:#a8f2e7;color:#a8f2e7}.exitPortfolio:focus-visible{outline:2px solid #a8f2e7;outline-offset:2px}
+#launch{position:fixed;inset:0;z-index:1000;background:radial-gradient(ellipse at 50% 25%,#213747,#071018 75%);display:grid;place-items:center;color:#f1f5f7;text-align:center;padding:24px;font:16px/1.5 system-ui,sans-serif;transition:opacity .32s}#launch[hidden]{display:none}#launch .load-content{width:min(390px,92vw)}#launch .load-logo{width:72px;height:72px;border-radius:15px;object-fit:cover;margin:0 auto 24px;border:1px solid #cfab74}#launch h1{font-size:clamp(28px,7vw,44px);letter-spacing:-.04em;line-height:1.15;margin:0 0 8px;font-weight:750}#launch .subtitle{font-size:12px;letter-spacing:.24em;color:#efcb91;font-weight:700}#launch p{color:#bfd1da;font-size:14px;margin:18px 0}#launch progress{display:block;width:100%;height:7px;border:0;border-radius:10px;overflow:hidden;background:#26394a;margin:21px 0 6px;accent-color:#adf3e8}#launch progress::-webkit-progress-bar{background:#26394a}#launch progress::-webkit-progress-value{background:linear-gradient(90deg,#62aed0,#adf3e8);transition:width .2s}#launch progress::-moz-progress-bar{background:#adf3e8}#launch .percent{font-variant-numeric:tabular-nums;font-size:13px;color:#cbe4e6}#launch .load-back{display:inline-block;color:#a9c0ca;font-size:13px;margin-top:24px;text-decoration:underline}#launch .load-error{color:#ffd092}
+@media(max-width:720px),(pointer:coarse){.exitPortfolio{font-size:12px;padding:6px 8px;min-width:32px}.exitPortfolio span{display:none}}@media(max-width:390px){.exitPortfolio{padding:5px 6px;min-width:25px}}@media(prefers-reduced-motion:reduce){#launch{transition:none}}
+</style></head>
+<body>
+<div id="launch" role="status" aria-live="polite"><div class="load-content"><img class="load-logo" src="hero-avatar.webp" alt=""><div class="subtitle">HELION PROTOCOL</div><h1>Beyond Limits</h1><p id="load-message">Preparing Neo City…</p><progress id="load-progress" max="100" value="0" aria-label="Game loading progress"></progress><div class="percent" id="load-percent">0%</div><a class="load-back" href="./">Return to portfolio</a><noscript><p>JavaScript is required to play the game.</p></noscript></div></div>
+<main class="game" aria-label="Beyond Limits game">
+  <canvas id="scene" aria-label="Third-person 3D city and combat arena"></canvas>
+  <div class="cinema"></div><div id="hitFlash"></div>
+  <div id="worldLabels"></div>
+  <header class="top"><div class="brand"><div class="mark"><img src="hero-avatar.webp" alt="F-Helion"></div><div><b>BEYOND LIMITS</b><small>FENIL NASIT</small></div></div><div class="realmBadge"><b id="realmName">NEO CITY</b><small id="realmSub">EARTH · GOLDEN HOUR</small></div><div class="topActions"><a class="exitPortfolio" href="./" title="Back to portfolio" aria-label="Back to portfolio">← <span>Portfolio</span></a><button id="sound" aria-label="Toggle sound" title="Toggle cinematic soundtrack" aria-pressed="true">♪ PLAY</button><button id="camera" aria-label="Change camera distance" title="Change camera distance">◉</button><button id="inspect" title="View hero from the front" aria-label="Inspect hero">Hero</button><button id="restart" aria-label="Restart game" title="Restart game">↻</button><button id="portalsOpen" aria-label="Show dimension portals">Portals</button><button id="mapToggle" aria-expanded="true">Map <span>▦</span></button></div></header>
+  <section class="hud" aria-label="Player status">
+    <div class="barhead"><b>F-HELION</b><span id="state">GROUND</span></div>
+    <div class="meterline"><span>Health</span><span id="healthVal">100</span></div><div class="meter health"><i id="healthBar"></i></div>
+    <div class="meterline"><span>Energy</span><span id="energyVal">100</span></div><div class="meter energy"><i id="energyBar"></i></div><div id="solarStatus" class="solarStatus">◉ Sunlight unavailable</div><div class="graphicsLine"><span>Graphics</span><button id="quality" title="Change graphics quality">AUTO</button></div>
+  </section>
+  <section class="objective"><span class="sectionLabel">CURRENT OBJECTIVE</span><h1 id="missionTitle">Clear Origin Tower</h1><p id="missionText">Defeat the two sentinels guarding the building.</p><div class="objectiveStatus"><span class="dot"></span><span id="objectiveCount">2 enemies remaining</span></div><button id="navigate" class="navigate">Guide me to the guards</button></section>
+  <aside class="map-panel" id="mapPanel"><div class="mapHead"><div><span class="sectionLabel">MULTIVERSE MAP</span><h2 id="mapTitle">Neo City</h2></div><span class="count" id="progress">0 / 8</span></div><canvas id="minimap" width="280" height="150" aria-label="City minimap"></canvas><div id="districts"></div><div class="realmNav"><span class="sectionLabel">DIMENSION PORTALS</span><div id="portalButtons"></div></div></aside>
+  <div class="crosshair" aria-hidden="true"><i></i><i></i></div>
+  <div class="statusToast" id="toast" role="status" aria-live="polite">Approach a district and take down its guards.</div>
+  <div class="controls">
+    <div class="desktopControls"><div><kbd>W A S D</kbd><span>Move</span></div><div><kbd>Drag</kbd><span>Look</span></div><div><kbd>C / E</kbd><span>Camera / Center</span></div><div><kbd>F / Click</kbd><span>Bolt</span></div><div><kbd>Q</kbd><span>Magic</span></div><div><kbd>R</kbd><span>Solar</span></div><div><kbd>Space</kbd><span>Fly</span></div><div><kbd>Shift</kbd><span>Boost</span></div></div>
+    <div class="joy" id="joy" role="group" aria-label="Movement joystick"><div id="stick"></div><span>MOVE</span></div>
+    <div class="actionButtons"><button class="solar" id="charge"><b>☀</b><span>SOLAR</span></button><button class="magic" id="magic"><b>✧</b><span>MAGIC</span></button><button class="boost" id="boost"><b>»</b><span>BOOST</span></button><button class="fly" id="flight"><b>↑</b><span>FLY</span></button><button class="attack" id="attack"><b>✦</b><span>ATTACK</span></button></div>
+  </div>
+  <div class="gatePrompt" id="gatePrompt" hidden>GATE UNLOCKED — approach to enter</div>
+  <div id="realmTransition" class="realmTransition" hidden><div><span>DIMENSION SHIFT</span><h2 id="transitionName"></h2><p id="transitionText"></p></div></div><dialog id="detail"><div class="dialogtop"><span id="detailTag" class="sectionLabel">DISTRICT CLEARED</span><button id="close" aria-label="Close information">×</button></div><div class="unlock"><span>✓</span> INTEL UNLOCKED</div><h2 id="detailTitle"></h2><p id="detailDesc"></p><div id="detailItems"></div><button id="back" class="primary">Return to the city</button></dialog>
+</main>
+<audio id="score" src="audio-helion-drive.mp3" loop preload="metadata"></audio>
+<script>
+(() => {
+  const overlay=document.getElementById('launch'), message=document.getElementById('load-message'), progress=document.getElementById('load-progress'), percent=document.getElementById('load-percent');
+  const art=['hero-avatar.webp','hero-back.webp','hero-front.webp','hero-left.webp','hero-right.webp','asset-skyline.webp','asset-facade.webp','asset-asphalt.webp','asset-sentinel.webp','asset-road-atlas.webp'];
+  const scripts=['road3d.js?v=7','powerpose.js?v=6','hero3d.js?v=6','world.js?v=7'];
+  const total=art.length+scripts.length;let done=0,failed=0;
+  function tick(){done++;const n=Math.round(100*done/total);progress.value=n;percent.textContent=n+'%';}
+  function loadImage(url){return new Promise(resolve=>{const img=new Image();let settled=false;function finish(ok){if(settled)return;settled=true;clearTimeout(timer);if(!ok)failed++;tick();resolve()}const timer=setTimeout(()=>finish(false),9000);img.onload=()=>finish(true);img.onerror=()=>finish(false);img.src=url;if(img.complete)finish(img.naturalWidth>0);});}
+  function loadScript(url){return new Promise((resolve,reject)=>{const el=document.createElement('script');el.src=url;el.onload=()=>{tick();resolve()};el.onerror=()=>reject(new Error('Unable to load '+url));document.body.appendChild(el)});}
+  async function start(){try{await Promise.all(art.map(loadImage));message.textContent='Initializing the world…';for(const url of scripts)await loadScript(url);message.textContent=failed?'Ready — some textures may load later.':'Ready. Enter Neo City.';requestAnimationFrame(()=>requestAnimationFrame(()=>{overlay.style.opacity='0';setTimeout(()=>{overlay.hidden=true},320)}));}catch(err){message.classList.add('load-error');message.textContent='The game could not load. Please refresh and try again.';console.error(err)}}
+  start();
+})();
+</script>
+</body></html>
